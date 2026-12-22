@@ -1,0 +1,26 @@
+# CloudBeaver Labs: one site for all lab courses.
+# The main page lists the courses from _data/courses.yml. Each course is a folder, served at /<folder>/.
+# No baseurl is set: GitHub Pages fills it in, so the site works at krish1711.github.io/cloudbeaverlabs/ and at the custom domain.
+title: CloudBeaver Labs
+description: Hands-on labs and capstones
+markdown: kramdown
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+relative_links:
+  enabled: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: "ai-foundations-labs"
+    values:
+      layout: course
+      course_title: AI Foundations Deep Dive
+      course_path: /ai-foundations-labs/
+exclude:
+  - README.md
+  - ai-foundations-labs/README.md
+  - redirects.txt

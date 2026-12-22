@@ -1,0 +1,15 @@
+---
+title: CloudBeaver Labs
+---
+<h1>Labs</h1>
+<p>Choose a course to see its labs and capstones.</p>
+<div class="courses">
+{% for c in site.data.courses %}
+  <div class="course">
+    <h2><a href="{{ '/' | append: c.path | append: '/' | relative_url }}">{{ c.title }}</a></h2>
+    <p class="meta">{{ c.meta }}</p>
+    <p>{{ c.summary }}</p>
+    <a class="open" href="{{ '/' | append: c.path | append: '/' | relative_url }}">Open labs</a>
+  </div>
+{% endfor %}
+</div>

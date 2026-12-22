@@ -1,0 +1,5 @@
+# One entry per course. "path" is the course repository's name, which is also its address: labs.mycloudbeaver.com/<path>/
+- title: AI Foundations Deep Dive
+  path: ai-foundations-labs
+  summary: Six modules of hands-on labs and capstones in Microsoft Foundry, from generative AI and agents to speech, vision and document extraction, ending with a final integrated capstone.
+  meta: AI-901 · 6 modules · final capstone

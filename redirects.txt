@@ -1,0 +1,24 @@
+Old addresses that redirect to the course folder:
+/Data/01 Client X Policy.html -> /ai-foundations-labs/Data/01 Client X Policy.html
+/Data/02 Customer Emails.html -> /ai-foundations-labs/Data/02 Customer Emails.html
+/Data/03 Order Records.html -> /ai-foundations-labs/Data/03 Order Records.html
+/Instructions/Capstones/01-capstone-foundation-design.html -> /ai-foundations-labs/Instructions/Capstones/01-capstone-foundation-design.html
+/Instructions/Capstones/02-capstone-policy-agent.html -> /ai-foundations-labs/Instructions/Capstones/02-capstone-policy-agent.html
+/Instructions/Capstones/03-capstone-enquiry-analysis.html -> /ai-foundations-labs/Instructions/Capstones/03-capstone-enquiry-analysis.html
+/Instructions/Capstones/04-capstone-voice-agent.html -> /ai-foundations-labs/Instructions/Capstones/04-capstone-voice-agent.html
+/Instructions/Capstones/05-capstone-visual-review.html -> /ai-foundations-labs/Instructions/Capstones/05-capstone-visual-review.html
+/Instructions/Capstones/06-capstone-receipt-extraction.html -> /ai-foundations-labs/Instructions/Capstones/06-capstone-receipt-extraction.html
+/Instructions/Capstones/07-final-capstone.html -> /ai-foundations-labs/Instructions/Capstones/07-final-capstone.html
+/Instructions/Exercises/01c-get-started-foundry.html -> /ai-foundations-labs/Instructions/Exercises/01c-get-started-foundry.html
+/Instructions/Labs/00-ai-workloads.html -> /ai-foundations-labs/Instructions/Labs/00-ai-workloads.html
+/Instructions/Labs/00-explore-foundry.html -> /ai-foundations-labs/Instructions/Labs/00-explore-foundry.html
+/Instructions/Labs/02a-generative-ai.html -> /ai-foundations-labs/Instructions/Labs/02a-generative-ai.html
+/Instructions/Labs/03b-text-analysis.html -> /ai-foundations-labs/Instructions/Labs/03b-text-analysis.html
+/Instructions/Labs/04a-speech.html -> /ai-foundations-labs/Instructions/Labs/04a-speech.html
+/Instructions/Labs/05a-image-analysis.html -> /ai-foundations-labs/Instructions/Labs/05a-image-analysis.html
+/Instructions/Labs/06a-content-understanding.html -> /ai-foundations-labs/Instructions/Labs/06a-content-understanding.html
+/Instructions/Labs/07-foundry-iq.html -> /ai-foundations-labs/Instructions/Labs/07-foundry-iq.html
+/Instructions/Labs/08-ai-assisted-code.html -> /ai-foundations-labs/Instructions/Labs/08-ai-assisted-code.html
+/Instructions/Labs/08-configure-voice-agent.html -> /ai-foundations-labs/Instructions/Labs/08-configure-voice-agent.html
+/LICENSE-MICROSOFT.html -> /ai-foundations-labs/LICENSE-MICROSOFT.html
+/naming-conventions.html -> /ai-foundations-labs/naming-conventions.html
