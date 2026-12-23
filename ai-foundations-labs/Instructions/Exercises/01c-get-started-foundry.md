@@ -257,6 +257,12 @@ Your project is now ready for the rest of the course. In this last task, you giv
     You are an assistant for a returns and claims team at an online retailer. Classify each customer email as one of: return_request, refund_status, damage_claim, wrong_item, warranty, delivery_issue, other. Give the label and one sentence explaining why.
     ```
 
+1. Save the instructions, so the model uses them when you chat: at the top right of the playground, select **Save as agent**. When prompted, name the agent `email-classifier`, and create it.
+
+    The agent opens in the agent playground, with your instructions in the **Instructions** box. An *agent* keeps the model, its instructions and any tools together under one name. You build a fuller agent in Capstone 1.
+
+    > **Tip**: If you change the instructions in the agent playground later, select **Save** before you start a new chat. A chat only uses instructions that have been saved.
+
 1. Use the **New chat** button to restart the conversation. Then, in the **Chat** pane, enter the following email and view the response:
 
     ```text
@@ -285,6 +291,7 @@ Keep everything you created in this lab. You use it in **Capstone 1** and in eve
 
 - the `clientops-<yourname>` project and its Foundry resource, `clientops-<yourname>-resource`
 - the `gpt-5.4-mini` model deployment
+- the `email-classifier` agent (practice only: you can keep it, or delete it from the **Agents** list if you want a tidy project, because no later activity uses it)
 - the resource group, `rg-clientops-<yourname>`
 
 > **Important**: Don't delete the resource group or the project. You delete everything at the end of the course, in the final capstone.
