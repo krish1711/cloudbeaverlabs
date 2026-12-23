@@ -94,6 +94,14 @@ To support specific use cases, you should use a *system prompt* to provide the m
    You are an expert in the history of computing and AI. You only answer questions about significant people and events in the development of computing, and about notable vintage computers. Do not engage in conversations on any topic that is unrelated to computing history.
     ```
 
+1. Save the instructions, so the model uses them when you chat: at the top right of the model playground, select **Save as agent**. Then, when prompted, name your new agent `computing-historian`.
+
+    When the agent is created, it opens in a new playground specifically for working with agents, with your instructions in the **Instructions** box.
+
+    ![Screenshot of the agent playground.](./media/agent-playground.png)
+
+    > **Tip**: Every time you change the instructions or tools of an agent, select **Save** before you start a new chat. A chat only uses settings that have been saved.
+
 1. Enter a new prompt, such as `Tell me about ELIZA.` and view the response.
 1. Continue the conversation with prompts such as `How does it compare with modern LLMs?`.
 1. Try asking an "off-topic" question, such as `What's the capital of Spain?`; and view the response.
@@ -105,26 +113,20 @@ So far, the model has answered questions based on the data with which it was tra
 We can use *tools* to give models access to external data sources, and to perform custom tasks. Let's add a tool that enables the model to search the Web for up-to-date information.
 
 1. In the pane on the left, under the instructions, expand the **Tools** section if it isn't already expanded.
-1. In the **Add** drop-down list, ensure **Web search** is enabled.
+1. In the **Add** drop-down list, ensure **Web search** is enabled, and then select **Save**.
 
     ![Screenshot of the web_search tool.](./media/web_search.png)
 
-1. In the model playground, at the top right of the chat pane, use the **New chat** button to restart the conversation.
+1. At the top right of the chat pane, use the **New chat** button to restart the conversation.
 1. With the *web_search* tool listed in the pane on the left, in the chat pane, enter the prompt `Find a vintage computer store near Seattle` (*or your local city!*) and review the response.
 
     The model should have searched the Web for vintage computer stores near the specific city.
 
-## Save the model configuration as an agent
+## View the agent definition
 
 While you can implement generative AI apps using a standalone model, to create a fully agentic AI experience, you need to encapsulate the model, its instructions, and its tool configuration in an *agent*. By encapsulating the instructions and tools in an agent, you can connect client applications to its endpoint without any need for them to specify a system prompt or implement their own *retrieval augmented generation* (RAG) logic to add contextual knowledge.
 
-1. In the model playground, at the top right select **Save as agent**. Then, when prompted, name your new agent `computing-historian`.
-
-    When the agent is created, it opens in a new playground specifically for working with agents.
-
-    ![Screenshot of the agent playground.](./media/agent-playground.png)
-
-1. In the pane on the right, view the **YAML** tab, which contains the definition for your agent. Note that its definition includes the model, its parameter settings, and the instructions you specified - similar to this:
+1. In the agent playground, in the pane on the right, view the **YAML** tab, which contains the definition for your agent. Note that its definition includes the model, its parameter settings, and the instructions you specified - similar to this:
 
     ```yml
     metadata:
@@ -276,4 +278,4 @@ The `computing-historian` agent is only for practice, and no later activity uses
 
 ---
 
-*Source: Microsoft Learning exercise [02a-generative-ai](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/02a-generative-ai.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, and the clean-up section is replaced by what to keep for later activities.*
+*Source: Microsoft Learning exercise [02a-generative-ai](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/02a-generative-ai.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, the instructions are saved as an agent before you chat with them, and the clean-up section is replaced by what to keep for later activities.*

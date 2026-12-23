@@ -298,4 +298,4 @@ Keep everything you created in this lab. You use it in **Capstone 1** and in eve
 
 ---
 
-*Source: steps adapted from Microsoft Learning exercise [00-explore-foundry](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/00-explore-foundry.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the names are changed, a course task is added before the summary, and the clean-up section is replaced by what to keep for later activities.*
+*Source: steps adapted from Microsoft Learning exercise [00-explore-foundry](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/00-explore-foundry.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the names are changed, a course task is added before the summary (it saves its instructions as an agent before you chat), and the clean-up section is replaced by what to keep for later activities.*

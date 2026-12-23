@@ -24,11 +24,11 @@ Use these names in every lab and capstone, so that what you create in one activi
 | Enquiry analyst agent | `enquiry-analyst-agent` | Capstone 3 | Final capstone |
 | Voice agent | `returns-voice-agent` | Capstone 4 | Final capstone |
 | Text-to-image deployment | for example `gpt-image-1-mini` | Module 5 lab | Capstone 5 |
-| Evidence-reviewer instructions | `evidence-reviewer-instructions.txt` in your `Capstone 5` folder | Capstone 5 | Final capstone |
+| Evidence reviewer agent | `evidence-reviewer-agent` (instructions also saved as `evidence-reviewer-instructions.txt` in your `Capstone 5` folder) | Capstone 5 | Final capstone |
 | Receipt check agent | `receipt-check-agent` | Capstone 6 | Final capstone |
 | Case agent | `clientops-case-assistant` | Final capstone | |
 
-The Microsoft labs also create practice agents and a practice knowledge base with their own names (`computing-historian`, `speech-agent`, `customer-support-agent`, `expenses-agent`, `expenses-documentation`). The capstones don't use them, so you can delete those items one by one if you want. Each lab's **Keep your resources** section says which items are safe to delete.
+The labs also create practice agents and a practice knowledge base with their own names (`email-classifier`, `computing-historian`, `speech-agent`, `customer-support-agent`, `expenses-agent`, `expenses-documentation`). The capstones don't use them, so you can delete those items one by one if you want. Each lab's **Keep your resources** section says which items are safe to delete.
 
 > **Important**: Never delete the project, the Foundry resource or the resource group during the course. Every lab and capstone ends with a list of what to keep. The steps to delete everything come at the end of the final capstone.
 

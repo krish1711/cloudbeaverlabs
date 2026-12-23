@@ -15,7 +15,7 @@ You need everything you built during the course, in your `clientops-<yourname>` 
 - The `gpt-5.4-mini` deployment and the `client-x-knowledge` knowledge base (Capstone 2)
 - `enquiry-analyst-agent` (Capstone 3)
 - `returns-voice-agent` (Capstone 4), plus a microphone and Chrome or Edge
-- Your `evidence-reviewer-instructions.txt` file in your `Capstone 5` folder
+- `evidence-reviewer-agent` (Capstone 5)
 - `receipt-check-agent` (Capstone 6)
 - The `05 Photos` folder from Capstone 5 and the `06 Receipts` folder from Capstone 6
 - A way to take screenshots: **Windows** + **Shift** + **S** on Windows, or **Cmd** + **Shift** + **4** on a Mac
@@ -45,7 +45,7 @@ Receipt -> Document station -+       (policy and order knowledge)
 |---|---|---|---|
 | Text | **Text PII Redaction** in Azure Language, then `enquiry-analyst-agent` | Capstone 3 | The case card for the redacted email |
 | Voice | `returns-voice-agent` in a voice session, with the transcript on | Capstone 4 | The transcript, and whether the order number was confirmed |
-| Vision | The `gpt-5.4-mini` playground with your evidence-reviewer instructions and **Upload image** | Capstone 5 | The six-heading review |
+| Vision | `evidence-reviewer-agent`, with **Upload image** | Capstone 5 | The six-heading review |
 | Document | The **Receipt** analyzer, then `receipt-check-agent` | Capstone 6 | The receipt fields and the agent's check |
 | Case assistant | `clientops-case-assistant`, with `client-x-knowledge` | This capstone | The Case Review Card |
 
@@ -113,7 +113,7 @@ Inputs: email **E03**, photo **P01**, receipt **R01**.
 
     Open `enquiry-analyst-agent`, select **New chat**, paste the redacted text, and submit it. Copy the case card.
 
-2. **Vision station**: open the `gpt-5.4-mini` playground, select **New chat**, and paste the text of your `evidence-reviewer-instructions.txt` file into the **Instructions** box. Upload **P01_kettle_clean.png**, and submit:
+2. **Vision station**: on the **Build** page, select the **Agents** tab, open `evidence-reviewer-agent`, and select **New chat**. Upload **P01_kettle_clean.png**, and submit:
 
     ```text
     Case 1
@@ -124,7 +124,7 @@ Inputs: email **E03**, photo **P01**, receipt **R01**.
 
     Copy the review.
 
-    > **Tip**: If you don't have your instructions file, copy the instructions from the task **Write the evidence-reviewer instructions** in [Capstone 5](05-capstone-visual-review.md).
+    > **Tip**: If you don't have `evidence-reviewer-agent`, create it now: follow the task **Write the evidence-reviewer instructions** in [Capstone 5](05-capstone-visual-review.md), using the instructions from your `evidence-reviewer-instructions.txt` file if you have it.
 
 3. **Document station**: run the **Receipt** analyzer on **R01_kettle.png** (or the OCR fallback from Capstone 6). Open `receipt-check-agent`, select **New chat**, and submit:
 
@@ -187,7 +187,7 @@ Input: a phone call.
 Inputs: email **E03**, photo **P02**.
 
 1. **Text station**: reuse the case card for E03 from case 1.
-2. **Vision station**: in the `gpt-5.4-mini` playground with your evidence-reviewer instructions, select **New chat**, upload **P02_kettle_blurred.png**, and submit the case 1 vision text, changing the first line to `Case 3`. Copy the review.
+2. **Vision station**: in `evidence-reviewer-agent`, select **New chat**, upload **P02_kettle_blurred.png**, and submit the case 1 vision text, changing the first line to `Case 3`. Copy the review.
 3. **Case assistant**: select **New chat**, submit both outputs under `Case 3`, in the same format as case 1.
 4. Review the card. It should show:
     - **Evidence**: photo weak (out of focus, damage not visible)

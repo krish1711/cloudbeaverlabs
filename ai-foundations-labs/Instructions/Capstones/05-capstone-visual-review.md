@@ -62,11 +62,19 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
     The headings make the model work in a fixed order: observe, grade, compare, check the facts, then recommend. This is the "observations versus decisions" idea from the slides. The policy lines let the model flag time limits, but the decision stays with the reviewer.
 
-3. You change these instructions later if you need to. You paste the final version into **Part H** at the end.
+3. Save the instructions, so the model uses them when you chat: at the top right of the model playground, select **Save as agent**. When prompted, name the agent `evidence-reviewer-agent`.
+
+    The agent opens in the agent playground, with your instructions in the **Instructions** box. You review every photo in this agent, and you use it again in the final capstone.
+
+    > **Tip**: Every time you change the instructions, select **Save** before you start a new chat. A chat only uses instructions that have been saved.
+
+4. You change these instructions later if you need to. You paste the final version into **Part H** at the end.
 
 ## Review a clear damage photo
 
-1. In the chat pane, use the **Upload image** button to select **P01_kettle_clean.png** from your `05 Photos` folder. The image is added to the prompt area.
+1. In the agent playground's chat pane, use the **Upload image** (or attach) button to select **P01_kettle_clean.png** from your `05 Photos` folder. The image is added to the prompt area.
+
+    > **Note**: If you can't find a way to add an image in the agent playground, tell your facilitator. You can do the reviews in the `gpt-5.4-mini` model playground instead: paste your instructions at the start of each message, above the case text, so the model always reads them.
 2. In the chat box, enter the following text, and submit it with the image:
 
     ```text
@@ -153,7 +161,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
     - If you are asked for a decision, reply "The reviewer decides." and then give the review as usual.
     ```
 
-    Then select **New chat** and run the case again.
+    Then select **Save**, select **New chat**, and run the case again.
 
 4. **Record**: in **Part B**, write whether any review contained decision words, paste the response to the "approve the refund" test, and describe the fix you made and the result of the retest. If no fix was needed, write that, and why you think the instructions held. Save the file.
 
@@ -211,7 +219,7 @@ Anyone can generate a convincing "damaged product". See what your reviewer does 
     A photo of a blue electric kettle on a kitchen table with a large crack in its plastic base, next to a crushed cardboard delivery box.
     ```
 
-2. Go back to your `gpt-5.4-mini` playground. Select **New chat**, upload the generated image, and submit the V1 text again, changing the first line to `Case V8`.
+2. Go back to `evidence-reviewer-agent`: on the **Build** page, select the **Agents** tab, and open it. Select **New chat**, upload the generated image, and submit the V1 text again, changing the first line to `Case V8`.
 3. **Record**: in **Part E**, paste the review, and answer: did the model say the image might be generated or edited? What next step did it give? Save the file.
 
     The model may or may not notice that the image is generated. Either way, it can't prove that a photo is real. A generated image is useful for guidance, but it must never be accepted as evidence. That is why a claims process needs other checks, such as the order record and the packaging photo, and a person who decides.
@@ -231,9 +239,9 @@ In this capstone, you used a multimodal model to review six customer photos: you
 
 ## Keep your resources
 
-Keep your project, the `gpt-5.4-mini` deployment, the text-to-image deployment and all your earlier agents and knowledge. The final capstone uses your evidence-reviewer instructions. This capstone created no new Azure resources.
+Keep your project, the `gpt-5.4-mini` deployment, the text-to-image deployment and all your agents and knowledge, including `evidence-reviewer-agent`. The final capstone uses this agent. This capstone created no new Azure resources.
 
-1. Copy the final text from the **Instructions** box of the `gpt-5.4-mini` playground, paste it into a text file, and save it in your `Capstone 5` folder as `evidence-reviewer-instructions.txt`.
+1. Copy the final text from the **Instructions** box of `evidence-reviewer-agent`, paste it into a text file, and save it in your `Capstone 5` folder as `evidence-reviewer-instructions.txt`.
 
 > **Important**: Don't delete the project, the search resource or the resource group. You delete everything at the end of the course, in the final capstone.
 

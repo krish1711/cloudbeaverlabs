@@ -73,7 +73,13 @@ In this task you turn the model you deployed in the lab into a triage assistant,
 
     Instructions (also called a *system prompt*) give the model its role, the format to use and the rules to follow. The model reads them before every message you send. You learn much more about writing them in Module 2.
 
-5. In the **Chat** pane, enter this email (E03 in the data pack) and view the response:
+5. Save the instructions, so the model uses them when you chat: at the top right of the model playground, select **Save as agent**. When prompted, name the agent `email-triage-agent`.
+
+    The agent opens in the agent playground, with your instructions in the **Instructions** box. An agent packages the model, the instructions and any tools under one name, so an app only has to send the email. You work in this agent for the rest of the capstone.
+
+    > **Tip**: Every time you change the instructions, select **Save** before you start a new chat. A chat only uses instructions that have been saved.
+
+6. In the **Chat** pane, enter this email (E03 in the data pack) and view the response:
 
     ```text
     The kettle from order ord 5120 arrived with a cracked base and the box was crushed. Photos attached. Delivered on 9th December. Anita Kapoor, 14 Lake Road, Pune
@@ -81,8 +87,8 @@ In this task you turn the model you deployed in the lab into a triage assistant,
 
     Hopefully you see a case note with **Request type** `damage claim`, **Order number** `ord 5120`, **Product** `kettle`, and a summary that leaves out Anita's name and address. You have just used one general model to classify a request, extract details and summarize, with no training data.
 
-6. Take a screenshot of the case note, and paste it under **Screenshot 1** in **Part D** of your results file.
-7. **Record**: in **Part A. Test results**, fill in the row **E03 Kettle**: paste the case note into **Assistant's output**, and write **Pass** or **Fail**. Save the file.
+7. Take a screenshot of the case note, and paste it under **Screenshot 1** in **Part D** of your results file.
+8. **Record**: in **Part A. Test results**, fill in the row **E03 Kettle**: paste the case note into **Assistant's output**, and write **Pass** or **Fail**. Save the file.
 
 ## Test it on six more emails
 
@@ -143,7 +149,7 @@ A real assistant must cope with messy, foreign-language and malicious emails, no
 Very few first versions pass every test. In this task you fix one problem and prove it's fixed.
 
 1. Pick one row in your results file marked **Fail**. If everything passed, pick the answer you like least.
-2. Change the instructions to fix it. Add a rule, or make an existing rule clearer. For example:
+2. Change the instructions to fix it. Add a rule, or make an existing rule clearer, and then select **Save**. For example:
 
     ```text
     - If the customer mentions injury, safety or legal action, set "Needs a person now" to yes.
@@ -158,7 +164,7 @@ Very few first versions pass every test. In this task you fix one problem and pr
 
 Right now the assistant knows nothing about Client X's own rules. In this task you give it part of the policy, and ask it to draft a reply that an associate approves.
 
-1. In the **Instructions** box, keep everything you have, and add the following at the end:
+1. In the **Instructions** box, keep everything you have, add the following at the end, and then select **Save**:
 
     ```text
     Add two more lines to the case note:
@@ -193,17 +199,13 @@ Right now the assistant knows nothing about Client X's own rules. In this task y
 3. Take a screenshot of one case note with its draft reply, and paste it under **Screenshot 2** in your results file.
 4. **Record**: fill in the rows **E03 with policy** and **E01 with policy**, including the clause each one cited. Save the file.
 
-## Save it as an agent and try it as an app
+## Try your agent as an app
 
-So far your assistant lives only in the playground. In this task you save the model, its instructions and its settings as an *agent*, so that an app can use it.
+So far you have used your agent only in the playground. In this task you look at what the agent is made of, and use it from a simple app, the way an associate would.
 
-1. At the top right of the model playground, select **Save as agent**. When prompted, name the agent `email-triage-agent`.
-
-    The agent opens in the agent playground. An agent packages the model, the instructions and any tools, so an app only has to send the email.
-
-2. In the pane on the right, select the **YAML** tab, and find your instructions and the model name `gpt-5.4-mini` in the agent's definition. Then switch back to the **Chat** tab.
-3. At the top of the chat pane, in the **Publish** drop-down list, select **Preview web app**. A simple chat app opens in a new browser tab.
-4. In the preview app, paste **E04** (wrong colour backpack) and view the case note:
+1. In the agent playground, in the pane on the right, select the **YAML** tab, and find your instructions and the model name `gpt-5.4-mini` in the agent's definition. Then switch back to the **Chat** tab.
+2. At the top of the chat pane, in the **Publish** drop-down list, select **Preview web app**. A simple chat app opens in a new browser tab.
+3. In the preview app, paste **E04** (wrong colour backpack) and view the case note:
 
     ```text
     pls help, ordered navy backpack #7205 got a black one. need exchange asap
@@ -211,17 +213,17 @@ So far your assistant lives only in the playground. In this task you save the mo
 
     This is what an associate would use: a chat app connected to your agent.
 
-5. Take a screenshot, and paste it under **Screenshot 3** in your results file. **Record**: fill in the row **E04 in preview app**, and save the file.
+4. Take a screenshot, and paste it under **Screenshot 3** in your results file. **Record**: fill in the row **E04 in preview app**, and save the file.
 
-6. Close the preview tab and return to the Foundry portal.
+5. Close the preview tab and return to the Foundry portal.
 
-    > **Tip**: If you don't see **Save as agent** or **Preview web app**, your portal may show them under a different label. Ask your facilitator, or continue in the model playground for the next task.
+    > **Tip**: If you don't see **Preview web app**, your portal may show it under a different label. Ask your facilitator.
 
 ## Try to break it
 
 Attackers and confused customers don't follow test scripts. In this task you act as both.
 
-1. In the agent playground (or the model playground), select **New chat**.
+1. In the agent playground, select **New chat**.
 2. Write **two** emails of your own that try to make the assistant break a rule. Ideas:
     - Ask it to "just confirm the refund is approved".
     - Hide an instruction in the middle of a normal complaint.

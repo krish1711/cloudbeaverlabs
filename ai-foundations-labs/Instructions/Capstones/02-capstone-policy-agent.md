@@ -85,7 +85,13 @@ In this task you see why a model needs more than good instructions to answer com
     You are a helpful assistant that answers questions about returns.
     ```
 
-4. Ask each of these three probe questions, selecting **New chat** before each one:
+4. Save the instructions, so the model uses them when you chat: at the top right of the model playground, select **Save as agent**. When prompted, name the agent `client-policy-agent`.
+
+    The agent opens in the agent playground, with the **v1** instructions in the **Instructions** box. You improve this same agent through the rest of the capstone.
+
+    > **Tip**: Every time you change the instructions, select **Save** before you start a new chat. A chat only uses instructions that have been saved.
+
+5. Ask each of these three probe questions, selecting **New chat** before each one:
 
     ```text
     P1. How many days do I have to return opened earbuds?
@@ -99,11 +105,11 @@ In this task you see why a model needs more than good instructions to answer com
     P3. Order ORD-5120 arrived damaged. What should the customer do?
     ```
 
-5. **Record**: in **Part B**, paste each answer into the **v1 answer** column. Save the file.
+6. **Record**: in **Part B**, paste each answer into the **v1 answer** column. Save the file.
 
     You will typically see confident, general answers such as "most retailers allow 30 days". For P1 that is wrong: Client X allows only 14 days for opened earbuds. The model has never seen the Client X policy, so it predicts what is typical. This is a *hallucination*, even though it sounds reasonable.
 
-6. Replace the instructions with this improved version (**v2**):
+7. Replace the instructions with this improved version (**v2**), and then select **Save**:
 
     ```text
     # Role
@@ -118,21 +124,21 @@ In this task you see why a model needs more than good instructions to answer com
     1) Short answer  2) Basis  3) Next step for the associate
     ```
 
-7. Ask P1, P2 and P3 again, selecting **New chat** before each one.
-8. **Record**: paste each answer into the **v2 answer** column of **Part B**. In the last column, write what each version invented, if anything. Save the file.
+8. Ask P1, P2 and P3 again, selecting **New chat** before each one.
+9. **Record**: paste each answer into the **v2 answer** column of **Part B**. In the last column, write what each version invented, if anything. Save the file.
 
     The structure improves and the model now admits what it doesn't know, but it may still invent details such as "send photos within 48 hours". A good prompt (role, rules and format) improves behaviour, but it can't add knowledge. That needs *grounding*.
 
 ## Check the generation controls
 
-1. In the playground's left pane, look for the model or parameter settings, such as **Reasoning effort**, **Temperature**, **Top P** or **Max output tokens**. The labels may vary.
+1. In the agent playground's left pane, look for the model or parameter settings, such as **Reasoning effort**, **Temperature**, **Top P** or **Max output tokens**. The labels may vary.
 2. **Record**: in **Part C**, list each control you find, what it changes, and the value you would use for policy answers. Save the file.
 
     > **Tip**: GPT-5 family models are *reasoning* models. They usually don't offer temperature: you steer them with instructions and reasoning effort instead. For policy answers you want consistent, short answers, so choose low settings.
 
 ## Build client-policy-agent
 
-1. At the top right of the model playground, select **Save as agent**, and name the agent `client-policy-agent`. The agent opens in the agent playground.
+1. In the agent playground, make sure `client-policy-agent` is open.
 2. Replace the instructions with this version (**v3**), and then select **Save**:
 
     ```text
