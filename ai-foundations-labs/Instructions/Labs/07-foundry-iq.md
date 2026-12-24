@@ -117,12 +117,12 @@ Foundry connects to your new search resource with an *API key*, but a new search
     ![Screenshot of resources in the Foundry portal.](./media/azure_resource_group_with_search.png)
 
 1. Select the search resource, `clientops-<yourname>-search`, to open it.
-1. In the navigation pane on the left of the search resource, expand **Settings**, and select **Keys**.
+1. In the navigation pane on the left of the search resource, select **Keys**. It is under **Settings** (or **Security + networking**, depending on your portal version).
 1. Under **API access control**, select **Both** (API keys and role-based access control). If you're asked to confirm the change, select **Yes**. Wait for the notification that the change is saved.
 
     With **Both**, Foundry can connect with the key, and the agent can also use your project's identity and the role you assign next.
 
-    > **Note**: Don't copy the keys from this page, and never paste them into a lab file or results file.
+    Keep this **Keys** page in mind: later in this lab you copy a key from it into Foundry. Never paste a key into a lab file, a results file or a chat.
 
 1. In the navigation pane on the left of the search resource, select **Access control (IAM)**.
 
@@ -140,11 +140,11 @@ Foundry connects to your new search resource with an *API key*, but a new search
 
     > **Note**: If you can't change **API access control**, or **Add role assignment** is not available or fails, your account isn't allowed to make these changes. Ask your facilitator to set **API access control** to **Both** on `clientops-<yourname>-search` and to assign the *Search Index Data Reader* role to your project's managed identity, and continue when it's done.
 
-1. Close the tab containing the Azure portal, and return to the Foundry portal tab.
+1. Leave the Azure portal tab open (you need it again later in this lab), and return to the Foundry portal tab.
 
-### Connect Foundry to the search resource
+### Check the connection in Foundry
 
-1. In the Foundry portal, on the **Knowledge** page, refresh the browser page if it still shows the resource being created.
+1. In the Foundry portal, on the **Knowledge** page, refresh the browser page.
 
     When your Foundry IQ resource is connected, the page shows a **Connection** box with the name of your search resource, and a **Create a knowledge base** button (there are no knowledge bases yet).
 
@@ -152,37 +152,54 @@ Foundry connects to your new search resource with an *API key*, but a new search
 
 1. Check that the **Connection** box shows `clientops-<yourname>-search`. If it shows another resource, select your search resource in the drop-down list.
 
-    > **Tip**: If the page doesn't show your connection after a few minutes, select **Manage connections** (or **Manage**), select your search resource, and connect to it. If you're asked for an authentication type, choose **API key** (key-based authentication).
+    > **Tip**: If the page doesn't show your connection after a few minutes, select **Manage connections** (or **Manage**), select your search resource, and connect to it.
 
-### Create a knowledge base and upload the policy document
+### Create a knowledge base from the policy document
 
-1. Select **Create a knowledge base**, and complete the basic configuration of the knowledge base by assigning the following values:
-    - **Name**: `expenses-documentation`
-    - **Description**: `Expense guidelines for employees`
+In Foundry IQ you create a knowledge base by first adding a *knowledge source* (here, the uploaded policy file), and then saving the knowledge base around it.
 
-    Leave the **Improve retrieval** section unconfigured.
-
-    > **Note**: The *retrieval instructions* are used by Foundry IQ to guide how knowledge is searched for in the available knowledge bases (in this case, there's only one knowledge base; but there could be more!)
-
-1. In the **Add knowledge sources** pane, select **Upload files**. The **Create a knowledge source** dialog opens.
+1. On the **Knowledge** page, select **Create a knowledge base**.
+1. When you're asked to choose a knowledge source type, select **Upload files**, and then select **Connect** (if that button is shown). The **Create a knowledge source** dialog opens.
 1. Under **Files**, select **Add files or drag and drop**. In the file dialog, go to the folder where you downloaded **expenses_policy.docx** (usually **Downloads**), select the file, and select **Open**. You can also drag the file from your folder onto the box.
 
     The file appears in the list under the box, with its size. The dialog says the files are uploaded after the knowledge source is created.
 
 1. Complete the rest of the dialog:
     - **Name**: `expenses-policy`
-    - **Description**: `Company expenses policy` *(optional)*
+    - **Description**: `Company expenses policy`
     - **Embedding model**: keep the default (for example **text-embedding-3-small**). If no model is shown, select the one the portal offers, and let it deploy.
     - **Advanced settings**: leave as they are.
 
     ![Screenshot of the Create a knowledge source dialog.](./media/foundry_iq_file.png)
 
-1. Select **Create**.
-1. Wait for the file to be uploaded and processed. The knowledge source shows in the **Knowledge sources** list of your knowledge base. For a small file this takes about a minute.
+1. Select **Create**. The knowledge base creation page opens, with `expenses-policy` listed as its knowledge source.
+1. On the knowledge base creation page, enter these values, and leave the other settings as they are:
+    - **Name**: `expenses-documentation`
+    - **Description**: `Expense guidelines for employees`
+    - **Chat completions model**: your `gpt-5.4-mini` deployment (if this setting is shown)
 
-    > **Tip**: If the upload fails with an access or permission error, check that **API access control** on your search resource is set to **Both** (previous task), wait two minutes, and try the upload again.
+    Leave the **Improve retrieval** section (retrieval instructions) empty.
 
-1. Select **Save** (or **Create**) to save the knowledge base. The knowledge base page opens, showing `expenses-documentation` with the `expenses-policy` source.
+    > **Note**: The *retrieval instructions* are used by Foundry IQ to guide how knowledge is searched for in the available knowledge sources (in this case, there's only one; but there could be more!)
+
+1. Select **Save knowledge base** (if you then see a **Save** button, select it too).
+1. Refresh the browser page, and check that the status of the `expenses-policy` knowledge source is **Active**. If it isn't yet, wait a minute and refresh again. For a small file this takes about a minute.
+
+    > **Tip**: If the upload or the knowledge source fails with an access or permission error, check that **API access control** on your search resource is set to **Both**, wait two minutes, and try again.
+
+### Switch the connection to key authentication
+
+Foundry connects to the search resource with an API key. In this task you give the connection the key.
+
+1. On the knowledge base page, select the back button to return to the **Knowledge** page. Then select the **Manage** link next to the **Connection** drop-down list.
+1. Scroll down to **Connected resources**, and select the row for `clientops-<yourname>-search`. Find the **Authentication** section.
+1. Select **Key authentication**, and then select **Edit authentication**.
+1. Leave the dialog open, and switch to the Azure portal tab, which should still be open on your search resource. Select **Keys**, and copy the **Primary admin key** (use the copy button next to it).
+1. Switch back to the Foundry portal tab, paste the key into the dialog, and select **Save**.
+
+    > **Important**: Paste the key only into this Foundry dialog. Don't save it anywhere else, and don't share it.
+
+1. Close the Azure portal tab. Then, in the Foundry portal, in the navigation pane, select **Knowledge**, and open your `expenses-documentation` knowledge base.
 
 ## Use the knowledge store in the expenses agent
 
@@ -229,4 +246,4 @@ The `expenses-agent` agent and the `expenses-documentation` knowledge base are o
 
 ---
 
-*Source: Microsoft Learning exercise [07-foundry-iq](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/07-foundry-iq.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, and the clean-up section is replaced by what to keep for later activities. The expenses policy file is a copy of Microsoft's, the role name is corrected to the one the portal shows, notes are added for accounts with limited permissions, the Azure portal access settings (API access control set to Both, and the role) are moved before the knowledge base is created, and the file upload steps are written out in full.*
+*Source: Microsoft Learning exercise [07-foundry-iq](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/07-foundry-iq.html), with the key and knowledge base steps from Microsoft Learning exercise [B1-create-a-foundry-iq-knowledge-agent](https://github.com/MicrosoftLearning/mslearn-ai-agents/blob/main/Instructions/Consolidated/B1-create-a-foundry-iq-knowledge-agent.md), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, and the clean-up section is replaced by what to keep for later activities. The expenses policy file is a copy of Microsoft's, the role name is corrected to the one the portal shows, notes are added for accounts with limited permissions, the Azure portal access settings (API access control set to Both, and the role) are moved before the knowledge base is created, and the file upload steps are written out in full.*
