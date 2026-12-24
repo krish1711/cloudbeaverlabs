@@ -107,22 +107,27 @@ Foundry IQ is a central connection point for data sources that agents can use as
 
 1. Wait for the Foundry IQ resource to be created. It can take a few minutes. Leave this browser tab open: you come back to it after the next task.
 
-### Set up access to the search resource in the Azure portal
+### Required: set API access control to Both on the search resource
 
-Foundry connects to your new search resource with an *API key*, but a new search resource may accept only *role-based access* (Microsoft Entra ID). In this task you allow both, and you give your project permission to read the search indexes. If you skip it, uploading files or chatting with the knowledge base can fail with an access error.
+> **Important: don't skip this task.** A new search resource accepts only *role-based access* (Microsoft Entra ID), but Foundry connects to it with an *API key*. Until you set **API access control** to **Both**, uploading the policy file and chatting with the knowledge base fail with access errors. This is the step most people miss.
 
 1. Open a new browser tab and navigate to the [Azure portal](https://portal.azure.com){:target="_blank"} at `https://portal.azure.com`; signing in with your Azure credentials.
 1. In the search box at the top of the portal, enter `rg-clientops-<yourname>` (or the resource group your facilitator gave you), and open the resource group. Verify that your Foundry IQ search resource is listed along with your Microsoft Foundry resource and project.
 
     ![Screenshot of resources in the Foundry portal.](./media/azure_resource_group_with_search.png)
 
-1. Select the search resource, `clientops-<yourname>-search`, to open it.
+1. Select the search resource, `clientops-<yourname>-search`, to open it. (Its type is **Search service**.)
 1. In the navigation pane on the left of the search resource, select **Keys**. It is under **Settings** (or **Security + networking**, depending on your portal version).
-1. Under **API access control**, select **Both** (API keys and role-based access control). If you're asked to confirm the change, select **Yes**. Wait for the notification that the change is saved.
-
-    With **Both**, Foundry can connect with the key, and the agent can also use your project's identity and the role you assign next.
+1. Under **API access control**, select **Both** (API keys and role-based access control). If you're asked to confirm the change, select **Yes**.
+1. Wait for the notification that the change is saved. Then **check**: refresh the browser page, open **Keys** again, and make sure **Both** is still selected. If it isn't, select **Both** again.
 
     Keep this **Keys** page in mind: later in this lab you copy a key from it into Foundry. Never paste a key into a lab file, a results file or a chat.
+
+    > **Note**: If you can't change **API access control**, your account isn't allowed to. Ask your facilitator to set it to **Both** on `clientops-<yourname>-search`, and don't continue until it shows **Both**.
+
+### Give your project read access to the search resource
+
+You also give your Foundry project permission to read the search indexes, so the agent can search them with its own identity.
 
 1. In the navigation pane on the left of the search resource, select **Access control (IAM)**.
 
@@ -138,7 +143,7 @@ Foundry connects to your new search resource with an *API key*, but a new search
 
 1. Complete the process to **Review and assign** the role membership to add your Foundry project's managed identity to the *Search Index Data Reader* role on your Foundry IQ search resource.
 
-    > **Note**: If you can't change **API access control**, or **Add role assignment** is not available or fails, your account isn't allowed to make these changes. Ask your facilitator to set **API access control** to **Both** on `clientops-<yourname>-search` and to assign the *Search Index Data Reader* role to your project's managed identity, and continue when it's done.
+    > **Note**: If **Add role assignment** is not available or fails, your account isn't allowed to assign roles. Ask your facilitator to assign the *Search Index Data Reader* role on `clientops-<yourname>-search` to your project's managed identity, and continue when it's done.
 
 1. Leave the Azure portal tab open (you need it again later in this lab), and return to the Foundry portal tab.
 
@@ -158,6 +163,7 @@ Foundry connects to your new search resource with an *API key*, but a new search
 
 In Foundry IQ you create a knowledge base by first adding a *knowledge source* (here, the uploaded policy file), and then saving the knowledge base around it.
 
+1. **Before you start, check the access setting.** In the Azure portal tab, on your search resource's **Keys** page, **API access control** must show **Both**. If it shows anything else, go back to the task **Required: set API access control to Both on the search resource**, and fix it first.
 1. On the **Knowledge** page, select **Create a knowledge base**.
 1. When you're asked to choose a knowledge source type, select **Upload files**, and then select **Connect** (if that button is shown). The **Create a knowledge source** dialog opens.
 1. Under **Files**, select **Add files or drag and drop**. In the file dialog, go to the folder where you downloaded **expenses_policy.docx** (usually **Downloads**), select the file, and select **Open**. You can also drag the file from your folder onto the box.
@@ -185,7 +191,7 @@ In Foundry IQ you create a knowledge base by first adding a *knowledge source* (
 1. Select **Save knowledge base** (if you then see a **Save** button, select it too).
 1. Refresh the browser page, and check that the status of the `expenses-policy` knowledge source is **Active**. If it isn't yet, wait a minute and refresh again. For a small file this takes about a minute.
 
-    > **Tip**: If the upload or the knowledge source fails with an access or permission error, check that **API access control** on your search resource is set to **Both**, wait two minutes, and try again.
+    > **Tip**: If the upload or the knowledge source fails with an access or permission error, check that **API access control** on your search resource is set to **Both** (task **Required: set API access control to Both on the search resource**), wait two minutes, and try again.
 
 ### Switch the connection to key authentication
 

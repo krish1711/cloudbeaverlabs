@@ -175,7 +175,8 @@ In this task you create `client-x-knowledge`, a Foundry IQ knowledge base with t
 
 1. In the navigation pane on the left, select **Knowledge**. Check that the **Connection** box shows `clientops-<yourname>-search`; if it doesn't, select it in the drop-down list.
 
-    > **Note**: This uses the search resource from the Foundry IQ lab, where you set **API access control** to **Both** and assigned the *Search Index Data Reader* role. You also switched the connection to key authentication. If you skipped those steps, do them now (lab tasks **Set up access to the search resource in the Azure portal** and **Switch the connection to key authentication**), or ask your facilitator.
+    > **Important: check this before you continue.** In the [Azure portal](https://portal.azure.com){:target="_blank"}, open `clientops-<yourname>-search`, select **Keys**, and make sure **API access control** shows **Both**. If it doesn't, select **Both**, confirm, and wait for the change to save. Without it, the file uploads in this task fail with access errors. In the Foundry IQ lab you also assigned the *Search Index Data Reader* role and switched the connection to key authentication: if you skipped those, do them now (lab tasks **Give your project read access to the search resource** and **Switch the connection to key authentication**), or ask your facilitator.
+
 2. Select **Create a knowledge base**. When you're asked to choose a knowledge source type, select **Upload files**, and then select **Connect** (if that button is shown). The **Create a knowledge source** dialog opens.
 3. Add the policy document as the first knowledge source:
     - Under **Files**, select **Add files or drag and drop**, go to your `Capstone 2` folder, select **01 Client X Policy.docx**, and select **Open**. The file appears in the list under the box.
