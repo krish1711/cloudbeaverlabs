@@ -173,7 +173,9 @@ In this task you see why a model needs more than good instructions to answer com
 
 In this task you create `client-x-knowledge`, a Foundry IQ knowledge base with the Client X policy and order records, on the search resource you created in the Foundry IQ lab.
 
-1. In the navigation pane on the left, select **Knowledge**. If you're asked to choose a Foundry IQ resource, select `clientops-<yourname>-search`.
+1. In the navigation pane on the left, select **Knowledge**. Check that the **Connection** box shows `clientops-<yourname>-search`; if it doesn't, select it in the drop-down list.
+
+    > **Note**: This uses the search resource from the Foundry IQ lab, where you set **API access control** to **Both** and assigned the *Search Index Data Reader* role. If you skipped those steps, do them now (lab task **Set up access to the search resource in the Azure portal**), or ask your facilitator.
 2. Select **Create a knowledge base**, and enter these values:
     - **Name**: `client-x-knowledge`
     - **Description**: `Client X returns, refunds, claims and warranty policy and order records`
@@ -184,16 +186,27 @@ In this task you create `client-x-knowledge`, a Foundry IQ knowledge base with t
     Use client-x-policy for all questions about returns, refunds, claims, warranty and escalation. Use client-x-orders for order dates, amounts, items and status.
     ```
 
-3. In the **Add knowledge sources** pane, select **Upload files**, upload **01 Client X Policy.docx** from your `Capstone 2` folder, name the source `client-x-policy`, and keep the default embedding model.
-4. Add a second source in the same way: upload **03 Order Records.docx**, and name it `client-x-orders`.
-5. Wait for both files to be uploaded and processed, and then save the knowledge base.
+3. Add the policy document as the first knowledge source:
+    - In the **Add knowledge sources** pane, select **Upload files**. The **Create a knowledge source** dialog opens.
+    - Under **Files**, select **Add files or drag and drop**, go to your `Capstone 2` folder, select **01 Client X Policy.docx**, and select **Open**. The file appears in the list under the box.
+    - **Name**: `client-x-policy`
+    - **Description**: `Client X returns, refunds, claims, warranty and escalation policy`
+    - **Embedding model**: keep the default (for example **text-embedding-3-small**).
+    - Select **Create**, and wait for the source to appear in the list of knowledge sources.
+4. Add the order records as a second source in the same way: select **Upload files** again, add **03 Order Records.docx**, name it `client-x-orders`, give it the description `Client X order records: dates, items, amounts and status`, and select **Create**.
+
+    Upload one file per knowledge source. The descriptions help Foundry IQ choose the right source for each question.
+
+5. Wait for both files to be uploaded and processed, and then select **Save** (or **Create**) to save the knowledge base.
+
+    > **Tip**: If an upload fails with an access or permission error, check that **API access control** on `clientops-<yourname>-search` is set to **Both** in the Azure portal, wait two minutes, and try again.
 
     When a file is uploaded, it is split into chunks, and each chunk is turned into an *embedding*: a list of numbers that captures its meaning. When the agent gets a question, the closest chunks are found and given to the model with the question. This is *retrieval-augmented generation* (RAG).
 
 6. Take a screenshot of the knowledge base with its two sources, and paste it under **Screenshot 1** in **Part H** of your results file.
 7. On the knowledge base page, in the **Use in an agent** drop-down list, select `client-policy-agent`. The agent opens in the agent playground with the knowledge base attached.
 
-    > **Tip**: If the agent later says it can't reach the knowledge source, the role assignment from the Foundry IQ lab is missing or still being applied. Wait five minutes, select **New chat**, and try again. If it still fails, ask your facilitator to check the *Search Index Data Reader* role on your search resource.
+    > **Tip**: If the agent later says it can't reach the knowledge source, the role assignment from the Foundry IQ lab is missing or still being applied. Wait five minutes, select **New chat**, and try again. If it still fails, ask your facilitator to check the *Search Index Data Reader* role and the **API access control** setting (**Both**) on your search resource.
 
 ## Look inside the agent
 

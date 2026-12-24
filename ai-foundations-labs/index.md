@@ -23,7 +23,7 @@ Most activities run in the Microsoft Foundry portal and need no programming. Wor
 | Order | Activity | Type | Duration | Needs Azure |
 |---|---|---|---|---|
 | 1 | [Get started with generative AI and agents](Instructions/Labs/02a-generative-ai.md) | Lab | 35 min | Yes |
-| 2 | [Get started with Foundry IQ](Instructions/Labs/07-foundry-iq.md) | Lab | 20 min | Yes |
+| 2 | [Get started with Foundry IQ](Instructions/Labs/07-foundry-iq.md) | Lab | 30 min | Yes |
 | 3 | [Capstone 2: Ground your assistant in the Client X policy](Instructions/Capstones/02-capstone-policy-agent.md) | Capstone | 90 min | Yes |
 
 > **Note**: The Foundry IQ lab creates an Azure AI Search resource that is charged for every hour it exists. Do it when your facilitator tells you, close to Capstone 2.
