@@ -128,6 +128,8 @@ Before you ask an agent, do the check yourself, the way an associate would.
 2. At the top right of the playground, select **Save as agent**, and name the agent `receipt-check-agent`. The agent opens in the agent playground.
 3. In the navigation pane, select **Knowledge**, and open `client-x-knowledge`. In the **Use in an agent** drop-down list, select `receipt-check-agent`.
 
+    The agent opens in the agent playground with the knowledge base attached. Select **Save**, so the agent keeps the knowledge base, and then select **New chat**. A chat only uses settings that have been saved.
+
     > **Note**: If you used the pasted-policy fallback in Capstone 2, paste the same policy and order text at the end of the agent's instructions instead, under `# Policy` and `# Orders`, and select **Save**.
 
 4. Take a screenshot of `receipt-check-agent` with the knowledge base attached, and paste it under **Screenshot 2**.

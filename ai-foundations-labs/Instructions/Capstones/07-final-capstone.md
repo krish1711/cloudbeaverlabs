@@ -95,6 +95,8 @@ Each station is good at one type of input. Keeping them separate means every out
 3. At the top right of the playground, select **Save as agent**, and name the agent `clientops-case-assistant`. The agent opens in the agent playground.
 4. In the navigation pane, select **Knowledge**, open `client-x-knowledge`, and in the **Use in an agent** drop-down list, select `clientops-case-assistant`.
 
+    The agent opens in the agent playground with the knowledge base attached. Select **Save**, so the agent keeps the knowledge base, and then select **New chat**. A chat only uses settings that have been saved.
+
     > **Note**: If you used the pasted-policy fallback in Capstone 2, paste the same policy and order text at the end of the instructions instead, under `# Policy` and `# Orders`, and select **Save**.
 
 5. In the agent playground, select the **YAML** tab, and check that it shows the model, the instructions and the knowledge base under **tools**.

@@ -204,7 +204,9 @@ In this task you create `client-x-knowledge`, a Foundry IQ knowledge base with t
     When a file is uploaded, it is split into chunks, and each chunk is turned into an *embedding*: a list of numbers that captures its meaning. When the agent gets a question, the closest chunks are found and given to the model with the question. This is *retrieval-augmented generation* (RAG).
 
 6. Take a screenshot of the knowledge base with its two sources, and paste it under **Screenshot 1** in **Part H** of your results file.
-7. On the knowledge base page, in the **Use in an agent** drop-down list, select `client-policy-agent`. The agent opens in the agent playground with the knowledge base attached.
+7. On the knowledge base page, in the **Use in an agent** drop-down list, select `client-policy-agent`.
+
+    The agent opens in the agent playground with the knowledge base attached. Select **Save**, so the agent keeps the knowledge base, and then select **New chat**. A chat only uses settings that have been saved.
 
     > **Tip**: If the agent later says it can't reach the knowledge source, the role assignment from the Foundry IQ lab is missing or still being applied. Wait five minutes, select **New chat**, and try again. If it still fails, ask your facilitator to check the *Search Index Data Reader* role and the **API access control** setting (**Both**) on your search resource.
 
@@ -306,7 +308,10 @@ Now your triage agent from Capstone 1 gets the whole policy, too. One knowledge 
     Keep everything else, including the rules you added in Capstone 1. Select **Save**.
 
 3. In the navigation pane, select **Knowledge**, and open `client-x-knowledge`. In the **Use in an agent** drop-down list, select `email-triage-agent`.
-4. In the agent playground, select **New chat**, and paste **E04** again. Then select **New chat**, and paste **G1** again. You can copy both from the first task on this page.
+
+    The agent opens in the agent playground with the knowledge base attached. Select **Save**, so the agent keeps the knowledge base, and then select **New chat**. A chat only uses settings that have been saved.
+
+4. In the agent playground, paste **E04** again. Then select **New chat**, and paste **G1** again. You can copy both from the first task on this page.
 
     Hopefully E04 now cites `RET-06` (wrong item) and G1 cites `RET-03` (gift cards). A careful note for E04 also notices that the backpack was delivered on 14 November, 31 days ago, which is outside the 30-day window in RET-06, and suggests escalating.
 

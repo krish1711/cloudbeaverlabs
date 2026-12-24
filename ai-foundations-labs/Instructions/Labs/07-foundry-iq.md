@@ -192,6 +192,8 @@ Now you're ready to use the new knowledge store in the expenses agent.
 
     The agent is opened in the agent playground, with the knowledge store attached.
 
+1. Select **Save**, so the agent keeps the knowledge store, and then use the **New chat** button to start a new conversation. A chat only uses settings that have been saved.
+
 1. In the chat pane, enter the following query:
 
     ```

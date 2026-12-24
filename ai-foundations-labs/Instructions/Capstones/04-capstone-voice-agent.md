@@ -96,6 +96,8 @@ Plan the conversation before you build anything.
 
 1. In the navigation pane, select **Knowledge**, open `client-x-knowledge`, and in the **Use in an agent** drop-down list, select `returns-voice-agent`.
 
+    The agent opens in the agent playground with the knowledge base attached. Select **Save**, so the agent keeps the knowledge base. A voice session only uses settings that have been saved, so start a new session for each test.
+
     > **Note**: If you used the pasted-policy fallback in Capstone 2, paste the same policy and order text at the end of the voice agent's instructions instead, under `### Policy` and `### Orders`, and select **Save**.
 
 2. Take a screenshot of the agent with the knowledge base attached, and paste it under **Screenshot 1** in **Part H**.
