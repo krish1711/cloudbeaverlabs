@@ -33,7 +33,7 @@ Most activities run in the Microsoft Foundry portal and need no programming. Wor
 | Order | Activity | Type | Duration | Needs Azure |
 |---|---|---|---|---|
 | 1 | [Get started with text analysis](Instructions/Labs/03b-text-analysis.md) | Lab | 25 min | Yes |
-| 2 | [Turn customer messages into case data](Instructions/Exercises/03c-customer-messages-to-case-data.md) | Lab | 30 min | Yes |
+| 2 | [Turn customer messages into case data](Instructions/Exercises/03c-customer-messages-to-case-data.md) | Lab | 35 min | Yes |
 | 3 | [Capstone 3: Analyze customer enquiries with Azure Language and an agent](Instructions/Capstones/03-capstone-enquiry-analysis.md) | Capstone | 75 min | Yes |
 
 ## Module 4: Speech, voice interaction and conversational AI

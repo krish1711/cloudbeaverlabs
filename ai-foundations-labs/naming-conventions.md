@@ -28,7 +28,7 @@ Use these names in every lab and capstone, so that what you create in one activi
 | Receipt check agent | `receipt-check-agent` | Capstone 6 | Final capstone |
 | Case agent | `clientops-case-assistant` | Final capstone | |
 
-The labs also create practice agents and a practice knowledge base with their own names (`email-classifier`, `computing-historian`, `message-practice-agent`, `speech-agent`, `customer-support-agent`, `expenses-agent`, `expenses-documentation`). The capstones don't use them, so you can delete those items one by one if you want. Each lab's **Keep your resources** section says which items are safe to delete.
+The labs also create practice agents and a practice knowledge base with their own names (`email-classifier`, `computing-historian`, `message-practice-agent`, `speech-agent`, `customer-support-agent`, `expenses-agent`, `expenses-documentation`) and a practice tool connection (`language-tool`). The capstones don't use them, so you can delete those items one by one if you want. Each lab's **Keep your resources** section says which items are safe to delete.
 
 > **Important**: Never delete the project, the Foundry resource or the resource group during the course. Every lab and capstone ends with a list of what to keep. The steps to delete everything come at the end of the final capstone.
 
