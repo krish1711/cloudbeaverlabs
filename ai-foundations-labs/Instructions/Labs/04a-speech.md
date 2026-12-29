@@ -2,9 +2,9 @@
 lab:
   module: 'Module 4'
   title: Get started with speech in Microsoft Foundry
-  description: Use Microsoft Foundry to try out Azure Speech - Voice Live.
+  description: Use Microsoft Foundry to try out Azure Speech - Voice Live, and give an agent Azure Speech tools through MCP.
   level: 200
-  duration: 25 minutes
+  duration: 45 minutes
   islab: true
   primarytopics:
     - Azure
@@ -13,9 +13,9 @@ lab:
 
 # Get started with speech in Microsoft Foundry
 
-In this lab, you'll use Azure Speech in Microsoft Foundry Tools to create a speech-capable agent.
+In this lab, you'll use Azure Speech in Microsoft Foundry Tools to create a speech-capable agent. Then you'll see a second way to use Azure Speech: as a tool that an agent calls through a *Model Context Protocol (MCP)* server, to turn text into an audio file and audio files into text.
 
-This exercise takes approximately **25** minutes.
+This exercise takes approximately **45** minutes.
 
 ## Create a Microsoft Foundry project
 
@@ -101,18 +101,122 @@ To use your agent in a custom application, you need to write code that uses the 
     - Audio streaming for input and output.
     - Use of audio devices, such as microphones and speakers.
 
+## Give an agent Azure Speech tools with MCP
+
+Voice mode lets you *talk* with an agent in real time. Azure Speech can also be a *tool* that an agent calls when a task needs it, through the **Azure Speech MCP Server**. The agent can then:
+
+- turn text into speech, and save the result as an audio file
+- turn an audio file, such as a recorded call, into text
+
+The tool saves the audio files it creates in an Azure storage container that you own, so you create that first.
+
+> **Note**: Some of the technologies in this part are in preview. You may see unexpected behavior, warnings or errors. If you can't complete a step (for example, the **Azure Speech MCP Server** isn't in the catalog, or a policy blocks key access), tell your facilitator and read the rest of this section to see what the tool does.
+
+### Create a storage account and container
+
+1. In a new browser tab, open the [Azure portal](https://portal.azure.com){:target="_blank"} at `https://portal.azure.com`, and sign in.
+1. Select **Create a resource**, search for `Storage account`, select **Storage account**, and select **Create**. Use these settings:
+    - **Subscription**: your subscription
+    - **Resource group**: `rg-clientops-<yourname>` *(or the resource group your facilitator gives you)*
+    - **Storage account name**: `stclientops<yourname>` (only lowercase letters and numbers are allowed, and the name must be unique in Azure: if it's taken, add a number, such as `stclientopspriyas1`)
+    - **Region**: the same region as your Foundry project
+    - **Preferred storage type** (or **Primary service**): **Azure Blob Storage or Azure Data Lake Storage Gen 2**
+    - **Performance**: **Standard**
+    - **Redundancy**: **Locally-redundant storage (LRS)**
+1. Select **Review + create**, then **Create**, and wait for the deployment to finish. Then select **Go to resource**.
+1. In the navigation pane of the storage account, expand **Data storage**, and select **Containers**. Select **+ Add container** (or **+ Container**), name it `files`, and select **Create**. This is where the agent saves the audio files it creates.
+1. In the **...** menu at the end of the `files` row, select **Generate SAS**, and use these settings:
+    - **Signing method**: **Account key**
+    - **Signing key**: **Key 1**
+    - **Stored access policy**: **None**
+    - **Permissions**: **Read**, **Add**, **Create**, **Write** and **List**
+    - **Start**: now. **Expiry**: 11:59 PM tomorrow
+    - **Allowed IP addresses**: leave blank
+    - **Allowed protocols**: **HTTPS only**
+1. Select **Generate SAS token and URL**, and copy the **Blob SAS URL**. Keep this tab open.
+
+    A *SAS URL* (shared access signature) is a link that gives limited access to the container, for a limited time. The agent's tool uses it to save audio files.
+
+    > **Important**: Treat the SAS URL and your project API key like passwords. Paste them only into the Foundry dialog in the next steps. Don't save them in a file, a chat or your project record. If you lose one, generate it again.
+
+### Create an agent for the speech tool
+
+1. In Foundry, on the **Build** page, select the **Agents** tab, and create a new agent named `speech-tool-agent`. If prompted, set the **Interaction mode** to **Text**. Make sure `gpt-5.4-mini` is selected as the model.
+1. Assign the agent the following **Instructions**:
+
+    ```text
+    You are an AI agent for the Client X customer-service team. Use the Azure Speech tool to turn text into speech and to transcribe audio files. After each tool call, give the link or the text that the tool returned.
+    ```
+
+1. Select **Save**.
+1. Open your project's home page (select the Foundry logo, then your project), and copy the **API key**.
+
+### Connect the Azure Speech MCP Server
+
+1. In the navigation pane on the left, select **Tools**. On the **Tools** tab, connect a tool: on the **Catalog** tab, search for `Azure Speech`, select **Azure Speech MCP Server**, and connect it with these settings:
+    - **Name**: `speech-tool`
+    - **Remote MCP Server endpoint**: `https://{foundry-resource-name}.cognitiveservices.azure.com/speech/mcp?api-version=2025-11-15-preview`
+    - **Parameters** - **foundry-resource-name**: `clientops-<yourname>-resource` (your Foundry resource name)
+    - **Authentication**: **Key-based**
+    - **Ocp-Apim-Subscription-Key**: paste your project API key
+    - **X-Blob-Container-Url**: paste the **Blob SAS URL** of your `files` container
+1. Wait for the connection to be created, and view its details page.
+1. On the details page, select **Use in an agent**, and select `speech-tool-agent`.
+
+    The agent opens in the playground. Check that the Azure Speech tool appears in its **Tools** list. If it doesn't, under **Tools**, select **Add**, and add it from the tools you've connected. Then select **Save**.
+
+### Test the speech tool
+
+1. In the agent playground, select **New chat**, and enter:
+
+    ```text
+    Generate this as speech: "Hello, this is Client X customer service. Your refund for order ORD-7744 has been approved."
+    ```
+
+1. When prompted, approve the tool: select **Always approve all Azure Speech MCP Server tools**.
+
+    > **Note**: If an error occurs when the tool is called, refresh the page and try the same prompt again.
+
+1. Select the audio link in the response to hear the speech.
+1. In the Azure portal tab, open the `files` container, and select **Refresh**. The audio file the agent created is there: the tool saved it in your storage.
+1. In the agent playground, enter:
+
+    ```text
+    Transcribe the audio file you just generated.
+    ```
+
+    The agent passes the file's link to the tool, and gets back the text. Compare it with the text you started with.
+1. Enter this prompt to transcribe a sample recording:
+
+    ```text
+    Transcribe the file at https://labs.mycloudbeaver.com/ai-foundations-labs/Instructions/Labs/data/speech-sample.wav and summarize it in one sentence.
+    ```
+
+    The tool turns the speech into text, and the model writes the summary: two different jobs, done by the service and by the model.
+
+    > **Note**: If you see a message that a Foundry guardrail blocked the interaction, the content safety checks flagged the transcribed text. Try the first transcription prompt again instead.
+
+Voice mode and the speech tool both use Azure Speech, in different ways:
+
+| | Voice mode | Azure Speech MCP tool |
+|---|---|---|
+| How you use it | Talk with the agent in real time | The agent calls the tool when a task needs it |
+| Input | Your microphone | Text, or a link to an audio file |
+| Output | Spoken replies | An audio file in your storage, or text |
+| Client X example | A caller talks to the returns agent | Transcribing recorded calls, or creating a spoken message |
+
 ## Summary
 
-In this exercise, you explored the Azure Speech Voice Live tool in Microsoft Foundry, and how to use it to build a conversational agent. Azure Speech includes multiple speech capabilities that you can use to build AI applications and agents that transcribe speech, or generate spoken output from text.
+In this exercise, you explored the Azure Speech Voice Live tool in Microsoft Foundry, and how to use it to build a conversational agent. You also connected the Azure Speech MCP Server to an agent as a tool, to create audio files from text and transcribe audio files, with a storage container to hold the results. Azure Speech includes multiple speech capabilities that you can use to build AI applications and agents that transcribe speech, or generate spoken output from text.
 
 ## Keep your resources
 
 Keep your project and the `gpt-5.4-mini` deployment for the next labs and capstones.
 
-The `speech-agent` agent is only for practice, and no later activity uses it. You can leave it, or delete just that agent from the **Agents** tab on the **Build** page.
+The `speech-agent` and `speech-tool-agent` agents, the `speech-tool` connection and the `stclientops<yourname>` storage account are only for practice, and no later activity uses them. You can keep them, or delete them one by one: the agents from the **Agents** tab on the **Build** page, and the storage account from the Azure portal. The SAS URL stops working when it expires.
 
 > **Important**: Don't delete your `clientops-<yourname>` project, its Foundry resource or the resource group: the next labs and capstones use them. You delete everything at the end of the course, in the final capstone.
 
 ---
 
-*Source: Microsoft Learning exercise [04a-speech](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/04a-speech.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, and the clean-up section is replaced by what to keep for later activities.*
+*Source: Microsoft Learning exercise [04a-speech](https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/04a-speech.html), used under the MIT License (see [LICENSE-MICROSOFT](../../LICENSE-MICROSOFT.md)). For this course, the resource and project names are changed, the Anton helper is removed, and the clean-up section is replaced by what to keep for later activities. The section "Give an agent Azure Speech tools with MCP" is adapted from the Microsoft Learning exercise [Use Azure Speech in an agent](https://microsoftlearning.github.io/mslearn-ai-language/Instructions/Exercises/05-azure-speech-mcp.html) (MIT License), without its code part; `speech-sample.wav` is that exercise's `speech_2.wav`.*

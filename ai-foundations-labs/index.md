@@ -40,7 +40,7 @@ Most activities run in the Microsoft Foundry portal and need no programming. Wor
 
 | Order | Activity | Type | Duration | Needs Azure |
 |---|---|---|---|---|
-| 1 | [Get started with speech](Instructions/Labs/04a-speech.md) | Lab | 25 min | Yes |
+| 1 | [Get started with speech](Instructions/Labs/04a-speech.md) | Lab | 45 min | Yes |
 | 2 | [Get started with voice agents](Instructions/Labs/08-configure-voice-agent.md) | Lab | 30 min | Yes |
 | 3 | [Capstone 4: Build a voice support agent](Instructions/Capstones/04-capstone-voice-agent.md) | Capstone | 90 min | Yes |
 
