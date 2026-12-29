@@ -129,12 +129,7 @@ The tool saves the audio files it creates in an Azure storage container that you
     - **Signing method**: **Account key**
     - **Signing key**: **Key 1**
     - **Stored access policy**: **None**
-    - **Permissions**: open the list and select **all five** of these (the tool needs every one, not only Read and Write):
-        - **Read**
-        - **Add**
-        - **Create**
-        - **Write**
-        - **List**
+    - **Permissions**: open the list and select **every permission** in it (for example **Read**, **Add**, **Create**, **Write**, **Delete**, **List** and any others shown). The tool fails with a "missing required permissions" error if any are left out. This is safe here because the container is only for this lab and the SAS expires tomorrow.
     - **Start**: now. **Expiry**: 11:59 PM tomorrow
     - **Allowed IP addresses**: leave blank
     - **Allowed protocols**: **HTTPS only**
@@ -182,7 +177,7 @@ The tool saves the audio files it creates in an Azure storage container that you
 
     > **Note**: If an error occurs when the tool is called, refresh the page and try the same prompt again.
 
-    > **Tip**: If you see an error that the SAS token is missing required permissions, or the audio link doesn't work, the SAS is wrong or has expired. Generate a new SAS on the `files` container with all five permissions (**Read**, **Add**, **Create**, **Write**, **List**). Then, on the **Tools** page, open `speech-tool` and replace the **X-Blob-Container-Url** value with the new Blob SAS URL (if you can't edit it, delete the connection and connect it again). Select **Save** on the agent, then **New chat**, and try again.
+    > **Tip**: If you see an error that the SAS token is missing required permissions, or the audio link doesn't work, the SAS is wrong or has expired. Generate a new SAS on the `files` container with every permission in the list selected. Then, on the **Tools** page, open `speech-tool` and replace the **X-Blob-Container-Url** value with the new Blob SAS URL (if you can't edit it, delete the connection and connect it again). Select **Save** on the agent, then **New chat**, and try again.
 
 1. Select the audio link in the response to hear the speech.
 1. In the Azure portal tab, open the `files` container, and select **Refresh**. The audio file the agent created is there: the tool saved it in your storage.
