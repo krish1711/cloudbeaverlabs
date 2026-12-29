@@ -51,7 +51,8 @@ Most activities run in the Microsoft Foundry portal and need no programming. Wor
 | Order | Activity | Type | Duration | Needs Azure |
 |---|---|---|---|---|
 | 1 | [Get started with computer vision](Instructions/Labs/05a-image-analysis.md) | Lab | 30 min | Yes |
-| 2 | [Capstone 5: Review customer photos with a multimodal model](Instructions/Capstones/05-capstone-visual-review.md) | Capstone | 90 min | Yes |
+| 2 | [Turn customer photos into claim evidence](Instructions/Exercises/05b-customer-photos-to-claim-evidence.md) | Lab | 35 min | Yes |
+| 3 | [Capstone 5: Review customer photos with a multimodal model](Instructions/Capstones/05-capstone-visual-review.md) | Capstone | 90 min | Yes |
 
 > **Note**: The image-generation steps need a text-to-image model, such as `gpt-image-1-mini`. Which models you can deploy depends on your subscription and region.
 
