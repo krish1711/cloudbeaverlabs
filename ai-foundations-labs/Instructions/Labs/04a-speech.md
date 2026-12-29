@@ -125,11 +125,16 @@ The tool saves the audio files it creates in an Azure storage container that you
     - **Redundancy**: **Locally-redundant storage (LRS)**
 1. Select **Review + create**, then **Create**, and wait for the deployment to finish. Then select **Go to resource**.
 1. In the navigation pane of the storage account, expand **Data storage**, and select **Containers**. Select **+ Add container** (or **+ Container**), name it `files`, and select **Create**. This is where the agent saves the audio files it creates.
-1. In the **...** menu at the end of the `files` row, select **Generate SAS**, and use these settings:
+1. In the **...** menu at the end of the `files` row, select **Generate SAS**. Make sure you generate the SAS on the `files` *container*, not on the storage account's **Shared access signature** page. Use these settings:
     - **Signing method**: **Account key**
     - **Signing key**: **Key 1**
     - **Stored access policy**: **None**
-    - **Permissions**: **Read**, **Add**, **Create**, **Write** and **List**
+    - **Permissions**: open the list and select **all five** of these (the tool needs every one, not only Read and Write):
+        - **Read**
+        - **Add**
+        - **Create**
+        - **Write**
+        - **List**
     - **Start**: now. **Expiry**: 11:59 PM tomorrow
     - **Allowed IP addresses**: leave blank
     - **Allowed protocols**: **HTTPS only**
@@ -176,6 +181,8 @@ The tool saves the audio files it creates in an Azure storage container that you
 1. When prompted, approve the tool: select **Always approve all Azure Speech MCP Server tools**.
 
     > **Note**: If an error occurs when the tool is called, refresh the page and try the same prompt again.
+
+    > **Tip**: If you see an error that the SAS token is missing required permissions, or the audio link doesn't work, the SAS is wrong or has expired. Generate a new SAS on the `files` container with all five permissions (**Read**, **Add**, **Create**, **Write**, **List**). Then, on the **Tools** page, open `speech-tool` and replace the **X-Blob-Container-Url** value with the new Blob SAS URL (if you can't edit it, delete the connection and connect it again). Select **Save** on the agent, then **New chat**, and try again.
 
 1. Select the audio link in the response to hear the speech.
 1. In the Azure portal tab, open the `files` container, and select **Refresh**. The audio file the agent created is there: the tool saved it in your storage.
