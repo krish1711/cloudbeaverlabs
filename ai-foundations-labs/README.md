@@ -9,7 +9,7 @@ index.md                  Home page: every activity, by module
 naming-conventions.md     The names to use in every lab and capstone
 Instructions/
   Exercises/              Course exercises (the Module 1 lab)
-  Labs/                   Microsoft's labs with our course names (the demo and the Foundry labs)
+  Labs/                   Microsoft labs and course-authored labs
     data/                 Microsoft's sample file for the Foundry IQ lab
   Capstones/              Capstone guides
 Data/                     Synthetic data used by the capstones
@@ -18,14 +18,8 @@ LICENSE-MICROSOFT.md      MIT License for the Microsoft lab content
 _config.yml, _layouts/, assets/   GitHub Pages settings and site style
 ```
 
-## Microsoft labs
+## Lab sources
 
-`Instructions/Labs/` holds copies of labs from [MicrosoftLearning/mslearn-ai-fundamentals](https://github.com/MicrosoftLearning/mslearn-ai-fundamentals) and [MicrosoftLearning/mslearn-ai-concepts](https://github.com/MicrosoftLearning/mslearn-ai-concepts) (MIT License, see `LICENSE-MICROSOFT.md`). The steps, order and wording are Microsoft's. We changed only:
-
-- the project, Foundry resource, resource group and Foundry IQ resource names (see `naming-conventions.md`);
-- the clean-up sections, replaced by what to keep for later activities;
-- the "Anton" helper sections, removed;
-- notes for accounts with limited permissions, in the Foundry IQ lab;
-- a `module` field in the front matter and a source line at the end.
+Some files in `Instructions/Labs/` are adapted from [MicrosoftLearning/mslearn-ai-fundamentals](https://github.com/MicrosoftLearning/mslearn-ai-fundamentals) and [MicrosoftLearning/mslearn-ai-concepts](https://github.com/MicrosoftLearning/mslearn-ai-concepts) (MIT License, see `LICENSE-MICROSOFT.md`). Each adapted lab credits its source and describes its course-specific edits at the end. The course-authored Module 6 lab, `06b-receipt-validation.md`, gives participants practice with the extraction and validation workflow they use in Capstone 6.
 
 All names, orders and amounts in this repository are synthetic.
