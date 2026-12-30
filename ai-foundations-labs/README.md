@@ -20,6 +20,6 @@ _config.yml, _layouts/, assets/   GitHub Pages settings and site style
 
 ## Lab sources
 
-Some files in `Instructions/Labs/` are adapted from [MicrosoftLearning/mslearn-ai-fundamentals](https://github.com/MicrosoftLearning/mslearn-ai-fundamentals) and [MicrosoftLearning/mslearn-ai-concepts](https://github.com/MicrosoftLearning/mslearn-ai-concepts) (MIT License, see `LICENSE-MICROSOFT.md`). Each adapted lab credits its source and describes its course-specific edits at the end. The course-authored Module 6 lab, `06b-receipt-validation.md`, gives participants practice with the extraction and validation workflow they use in Capstone 6.
+Some files in `Instructions/Labs/` are adapted from [MicrosoftLearning/mslearn-ai-fundamentals](https://github.com/MicrosoftLearning/mslearn-ai-fundamentals) and [MicrosoftLearning/mslearn-ai-concepts](https://github.com/MicrosoftLearning/mslearn-ai-concepts) (MIT License, see `LICENSE-MICROSOFT.md`). Each adapted lab credits its source and describes its course-specific edits at the end. The course-authored Module 6 lab, `06b-receipt-validation.md`, has participants run receipt analysis and test order checks in Microsoft Foundry.
 
 All names, orders and amounts in this repository are synthetic.

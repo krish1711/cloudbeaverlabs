@@ -4,7 +4,7 @@ In this capstone, you use Azure Content Understanding in the Foundry portal to r
 
 This capstone should take approximately **90** minutes to complete. You work on your own, in your own project, and fill in your own results file.
 
-The Module 6 lab [Turn receipt extractions into a checked record](../Labs/06b-receipt-validation.md) rehearses the normalization and validation steps. Keep your report nearby as you work through all four receipts here.
+The Module 6 lab [Check Client X receipts in Microsoft Foundry](../Labs/06b-receipt-validation.md) gives you hands-on practice with receipt analysis and order checks. Capstone 6 applies the same workflow to four receipts and adds a saved agent and policy retrieval tests.
 
 > **Note**: You need your `clientops-<yourname>` project with the `gpt-5.4-mini` deployment, `client-policy-agent` and the `client-x-knowledge` knowledge base from Capstone 2. You use the analyzers you explored in the lab **Get started with information extraction in Microsoft Foundry**.
 

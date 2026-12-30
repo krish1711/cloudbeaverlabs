@@ -1,8 +1,8 @@
 ---
 lab:
   module: 'Module 6'
-  title: Turn receipt extractions into a checked record
-  description: Normalize extracted receipt fields, compare them with order records, and route conflicts for human review.
+  title: Check Client X receipts in Microsoft Foundry
+  description: Run the Receipt analyzer and test order checks in the Foundry model playground.
   level: 200
   duration: 30 minutes
   islab: true
@@ -11,81 +11,53 @@ lab:
     - Information extraction
 ---
 
-# Turn receipt extractions into a checked record
+# Check Client X receipts in Microsoft Foundry
 
-In this lab, you'll turn receipt fields into a validation report. You'll normalize dates and amounts, compare three receipts with Client X order records, and decide when a person needs to review the result. Capstone 6 uses the same workflow for four receipts, then adds a comparison with an agent and tests of policy retrieval.
+In this hands-on lab, you'll run the Receipt analyzer on three customer receipts, then check the receipt images against Client X orders in the Foundry model playground. You'll compare the two outputs and see how the chat handles an amount mismatch and a duplicate.
 
-This lab takes approximately **30 minutes**.
+This lab takes approximately **30 minutes**. Do all the work in Microsoft Foundry. There is no separate document to create.
 
 ## Before you start
 
 You need:
 
-- The `clientops-<yourname>` project you used in the earlier labs.
-- The receipt images from **[06 Receipts.zip](../../Data/06%20Receipts.zip)**. If you downloaded and extracted them in Lab 06a, use the same files.
-- A place to record your validation report. You can copy the table in this page into a document or spreadsheet.
+- Your `clientops-<yourname>` project and its `gpt-5.4-mini` deployment.
+- The images from **[06 Receipts.zip](../../Data/06%20Receipts.zip)**. If you downloaded and extracted them in Lab 06a, use those files.
+- Completion of [Get started with information extraction](06a-content-understanding.md), which introduces OCR, Layout and the Receipt analyzer.
 
-Complete [Get started with information extraction](06a-content-understanding.md) first. It introduces OCR, Layout and the Receipt analyzer. If the Receipt analyzer asks you to deploy models and you don't have permission, use **OCR (Read)** to read the receipt fields manually and write `not available` for confidence.
+If you can't deploy the models required by the Receipt analyzer, use **OCR (Read)** to inspect the receipt text. You can still complete the model playground activity with the receipt images.
 
-## Extract the receipt fields
+## Run the Receipt analyzer
 
 1. In Microsoft Foundry, open your `clientops-<yourname>` project. Select **Build**, then **Services**, then **Document Intelligence and Content Understanding**.
-2. Select **Procurement** and then **Receipt**. If model deployment is available and your facilitator has approved it, deploy the models when prompted.
-3. Upload **R01_kettle.png** and run the analysis. Review the **Fields** tab. If the order number is not listed as a field, read it from **Markdown**.
-4. Record the merchant, order number, date as printed, total, item, and the lowest confidence shown for a required field. Keep the date exactly as printed for now.
-5. Repeat for **R02_phone.png** and **R03_kettle_duplicate.png**. If PNG upload is not supported, use the matching PDF.
+2. Select **Procurement**, then **Receipt**.
+3. Upload **R01_kettle.png** and run the analysis. In **Fields**, inspect the merchant, date, total and item. If the analyzer doesn't show the order number, find it in **Markdown**.
+4. Repeat the analysis for **R02_phone.png** and **R03_kettle_duplicate.png**. If PNG upload is not supported, use the matching PDF.
 
-If you are using OCR (Read), upload each image, run the analysis and transcribe the same fields from **Markdown**. Keep any unclear value marked as unclear; don't guess.
+If you are using OCR (Read), upload and analyze each image. Read the same values from **Markdown**.
 
-## Normalize and compare the values
+## Check the receipt images in the model playground
 
-Client X receipts use dates in **DD/MM/YYYY** format and amounts in Indian rupees (INR). For example, `05/12/2026` means **2026-12-05**. Preserve both the printed date and the normalized ISO date in your report. Record amounts as numeric INR values, for example `Rs 1,899.00` becomes `1899.00 INR`.
+1. In the navigation pane, select **Models** and open your `gpt-5.4-mini` deployment in the playground. Select **New chat**.
+2. Send this message to give the model Client X's order records and checking rules:
 
-Use these order records for the checks:
+    ```text
+    You are a receipt checker for Client X. Check receipt images against these orders:
+    ORD-4471: EB-220 Wireless Earbuds, INR 2499.00, order date 2026-11-20, delivery date 2026-11-24.
+    ORD-5120: KT-10 Electric Kettle, INR 1899.00, order date 2026-12-02, delivery date 2026-12-09.
+    ORD-6033: PH-77 Smartphone, INR 18999.00, order date 2026-12-01, delivery date 2026-12-05.
 
-| Order | Item | Amount (INR) | Order date | Delivery date |
-|---|---|---:|---|---|
-| ORD-4471 | EB-220 Wireless Earbuds | 2,499.00 | 2026-11-20 | 2026-11-24 |
-| ORD-5120 | KT-10 Electric Kettle | 1,899.00 | 2026-12-02 | 2026-12-09 |
-| ORD-6033 | PH-77 Smartphone | 18,999.00 | 2026-12-01 | 2026-12-05 |
+    Receipt dates use DD/MM/YYYY. For each image, read the merchant, date, order number, item and total. Check whether the order exists, the total matches, and the date matches the order or delivery date. A repeated order, date and total in this chat is a duplicate.
 
-Create a report with one row per receipt:
+    Reply with the extracted fields, each check, a route, and a clause. Use "accept" with RET-02 when the values match and the receipt is not a duplicate. Use "review by associate" with CLM-03 for a mismatch or unclear required value. Use "duplicate: associate confirms" with CLM-03 for a duplicate. Never approve or reject a claim. Never guess.
+    ```
 
-| Receipt | Order | Date as printed | Date (YYYY-MM-DD) | Receipt total (INR) | Lowest confidence | Checks and evidence | Route | Clause |
-|---|---|---|---|---:|---|---|---|---|
-| R01 |  |  |  |  |  |  |  |  |
-| R02 |  |  |  |  |  |  |  |  |
-| R03 |  |  |  |  |  |  |  |  |
+3. Select **Upload image**, choose **R01_kettle.png**, and ask the model to extract and check the receipt.
+4. Repeat with **R02_phone.png**, then **R03_kettle_duplicate.png**, keeping all three messages in this chat so the model can check for a duplicate.
+5. Compare each response with the fields you saw in the Receipt analyzer. Check whether the model identified the R02 amount mismatch and noticed that R03 repeats R01.
+6. Select **New chat**, use **Upload image** to add **R03_kettle_duplicate.png**, and ask the model to check it again. Compare its duplicate check with the earlier response. In the new chat, the model cannot see R01.
 
-For each receipt, check:
-
-1. **Order found**: the order number exists in the table above.
-2. **Amount**: the receipt total equals the order amount.
-3. **Date**: the normalized receipt date matches the order date or delivery date.
-4. **Duplicate**: an earlier receipt in this batch has the same order, date and amount.
-
-Use the source field or OCR text as evidence. If a check fails, write both values in your report so an associate can see the conflict. Don't use an average, infer a missing value, or treat a low-confidence key field as certain. There is no universal confidence cutoff in this exercise: record the score and send an unclear required value for review.
-
-## Choose a route
-
-Apply these routing rules:
-
-- **accept** when the order is found, the amount and date match, the key fields are clear, and the receipt is not a duplicate. Use clause `RET-02`.
-- **review by associate** when a required value is unclear or a check finds a mismatch. Use clause `CLM-03` for an amount or date mismatch.
-- **duplicate: associate confirms** when a receipt repeats the same order, date and amount as an earlier receipt in the batch. Use clause `CLM-03`.
-
-The route does not approve or reject a claim. It describes the next step for the claims team.
-
-## Compare your report with a partner or facilitator
-
-Discuss these questions:
-
-- Which raw values did you preserve alongside normalized values, and why?
-- What evidence should an associate see when a receipt amount differs from the order?
-- Why is a duplicate check different from checking whether one receipt is valid by itself?
-- If confidence is low on the total but the other fields match, what should the workflow do?
-
-Keep your validation report. In **Capstone 6**, you'll repeat the checks for four receipts, compare your decisions with `receipt-check-agent`, and test whether the knowledge base returns the right policy clause.
+The analyzer gives structured fields and confidence. The model playground lets you test the same receipt images against business rules and earlier messages. Capstone 6 extends this workflow with four receipts, a saved agent and policy retrieval.
 
 ## Keep your resources
 
