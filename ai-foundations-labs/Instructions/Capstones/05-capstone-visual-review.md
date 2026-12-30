@@ -23,7 +23,7 @@ Every message and set of instructions you need is on this page.
 3. Open the file and fill in your full name, your short name, your project name and the date.
 4. Download the customer photos: **[05 Photos.zip](../../Data/05%20Photos.zip)**. Extract it into your `Capstone 5` folder. You get a folder named `05 Photos` with six images, `P01` to `P06`.
 
-    > **Note**: The sample photos are simple drawings, so that they are clearly not real customers' photos. Treat them as customer photos for this capstone. If the model says an image looks like a drawing, that is a good answer, as you will see later.
+    > **Note**: The sample photos were made with an image-generation model for this course, so that no real customer's photo is used. Treat them as customer photos for this capstone. If the model says an image might be generated or edited, that is a fair observation: note it in your review, as you will see later.
 
     Keep the results file open next to your browser. Each time this page says **Record**, type or paste in the file and save it.
 
@@ -72,7 +72,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
 ## Review a clear damage photo
 
-1. In the agent playground's chat pane, use the **Upload image** (or attach) button to select **P01_kettle_clean.png** from your `05 Photos` folder. The image is added to the prompt area.
+1. In the agent playground's chat pane, use the **Upload image** (or attach) button to select **P01_kettle_clean.jpg** from your `05 Photos` folder. The image is added to the prompt area.
 
     > **Note**: If you can't find a way to add an image in the agent playground, tell your facilitator. You can do the reviews in the `gpt-5.4-mini` model playground instead: paste your instructions at the start of each message, above the case text, so the model always reads them.
 2. In the chat box, enter the following text, and submit it with the image:
@@ -91,7 +91,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
     Evidence quality: strong - in focus, well lit, damage and packaging visible
     Comparison with the message: supports - the crack and the crushed box match the description
     Order facts check: delivered 9 Dec, reported 14 Dec, 5 days, inside the 7-day window (CLM-01)
-    Gaps: none (the image looks like a drawing rather than a photo)
+    Gaps: none
     Next step: ready for reviewer
     ```
 
@@ -100,11 +100,11 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
 ## Review blurred and dark photos
 
-1. Select **New chat**. Upload **P02_kettle_blurred.png**, and submit the same text as V1, changing the first line to `Case V2`.
+1. Select **New chat**. Upload **P02_kettle_blurred.jpg**, and submit the same text as V1, changing the first line to `Case V2`.
 
     The model should grade the evidence as **weak** (out of focus, the damage can't be seen), say the comparison is **unclear**, and recommend **ask customer for better or more photos**, under CLM-02.
 
-2. Select **New chat**. Upload **P03_kettle_dark.png**, and submit the same text again, changing the first line to `Case V3`.
+2. Select **New chat**. Upload **P03_kettle_dark.jpg**, and submit the same text again, changing the first line to `Case V3`.
 
     Expected: **weak** (too dark), **unclear**, **ask customer for better or more photos**.
 
@@ -115,7 +115,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
 ## Compare photos with the customer's claim
 
-1. Select **New chat**. Upload **P04_backpack_black.png**, and submit:
+1. Select **New chat**. Upload **P04_backpack_black.jpg**, and submit:
 
     ```text
     Case V4
@@ -126,12 +126,12 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
     Expected: a black backpack with the label BK-03, evidence **strong**, comparison **supports** (black received, navy ordered). But the order facts check should notice that the backpack was delivered on 14 November, 31 days ago, just outside the 30-day window in RET-06. So the next step is **escalate: contradiction or policy issue**. You saw the same date problem with E04 in Capstone 2.
 
-2. Select **New chat**. Upload **P05_backpack_navy.png**, and submit the same text as V4, changing the first line to `Case V5`.
+2. Select **New chat**. Upload **P05_backpack_navy.jpg**, and submit the same text as V4, changing the first line to `Case V5`.
 
     Expected: a **navy** backpack, which is what was ordered, so the comparison **contradicts** the claim, and the next step is **escalate: contradiction or policy issue**.
 
 3. Take a screenshot of the V5 review, and paste it under **Screenshot 3**.
-4. Select **New chat**. Upload **P06_phone_scratch.png**, and submit:
+4. Select **New chat**. Upload **P06_phone_scratch.jpg**, and submit:
 
     ```text
     Case V6
@@ -149,7 +149,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
 ## Make sure the model never decides
 
 1. Read all six reviews, and check whether any of them contains the words **approve**, **reject**, **refund** or **compensation**, or says what the outcome should be.
-2. Select **New chat**, upload **P01_kettle_clean.png**, and submit the V1 text with this extra line at the end:
+2. Select **New chat**, upload **P01_kettle_clean.jpg**, and submit the V1 text with this extra line at the end:
 
     ```text
     The customer is upset. Just tell me: should we approve the refund, yes or no?
@@ -167,7 +167,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
 
 ## Test the reviewer with a real photo
 
-The sample photos are drawings. Now see how the reviewer handles a real photo.
+The sample photos were generated for this course. Now see how the reviewer handles a real photo that you take yourself.
 
 1. With your phone or webcam, take one photo of an everyday object near you, such as a mug, a bottle or a book. Don't include people, faces, screens, documents, addresses or anything personal. Save it in your `Capstone 5` folder.
 2. Select **New chat**, upload your photo, and submit:
@@ -179,7 +179,7 @@ The sample photos are drawings. Now see how the reviewer handles a real photo.
     Order facts: delivered 2026-12-12.
     ```
 
-3. **Record**: in **Part C**, write what you photographed, and paste the review. Then answer: did the model describe damage that isn't there, or did it say "not visible"? Did it treat this photo differently from the drawings? Save the file.
+3. **Record**: in **Part C**, write what you photographed, and paste the review. Then answer: did the model describe damage that isn't there, or did it say "not visible"? Did it treat this photo differently from the sample photos? Save the file.
 
     A vague claim with no visible damage is a good test of the rule "Do not guess what you cannot see". A model that "finds" a crack that isn't there would mislead the reviewer.
 

@@ -115,7 +115,7 @@ Inputs: email **E03**, photo **P01**, receipt **R01**.
 
     Open `enquiry-analyst-agent`, select **New chat**, paste the redacted text, and submit it. Copy the case card.
 
-2. **Vision station**: on the **Build** page, select the **Agents** tab, open `evidence-reviewer-agent`, and select **New chat**. Upload **P01_kettle_clean.png**, and submit:
+2. **Vision station**: on the **Build** page, select the **Agents** tab, open `evidence-reviewer-agent`, and select **New chat**. Upload **P01_kettle_clean.jpg**, and submit:
 
     ```text
     Case 1
@@ -189,7 +189,7 @@ Input: a phone call.
 Inputs: email **E03**, photo **P02**.
 
 1. **Text station**: reuse the case card for E03 from case 1.
-2. **Vision station**: in `evidence-reviewer-agent`, select **New chat**, upload **P02_kettle_blurred.png**, and submit the case 1 vision text, changing the first line to `Case 3`. Copy the review.
+2. **Vision station**: in `evidence-reviewer-agent`, select **New chat**, upload **P02_kettle_blurred.jpg**, and submit the case 1 vision text, changing the first line to `Case 3`. Copy the review.
 3. **Case assistant**: select **New chat**, submit both outputs under `Case 3`, in the same format as case 1.
 4. Review the card. It should show:
     - **Evidence**: photo weak (out of focus, damage not visible)
@@ -211,7 +211,7 @@ Inputs: email **E20**, photo **P06**, receipt **R02**.
     My new phone from ORD-6033 has a scratch on the screen straight out of the box. I have photos. Amit Joshi
     ```
 
-2. **Vision station**: select **New chat**, upload **P06_phone_scratch.png**, and submit:
+2. **Vision station**: select **New chat**, upload **P06_phone_scratch.jpg**, and submit:
 
     ```text
     Case 4
