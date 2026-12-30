@@ -45,22 +45,24 @@ The key idea is the difference between an **observation** ("a crack is visible o
     Observations: up to 3 bullet points, only things you can see in the photo.
     Evidence quality: strong or weak, with the reason (focus, lighting, damage visible, packaging visible, label visible).
     Comparison with the message: supports, contradicts or unclear, with one sentence why.
-    Order facts check: anything in the order facts the reviewer must look at, such as a time limit.
+    Order facts check: state the delivery date, the date used for the policy check, the elapsed calendar days, the policy window and whether it is within or outside the window.
     Gaps: what is missing.
     Next step: exactly one of "ready for reviewer", "ask customer for better or more photos", "escalate: contradiction or policy issue".
 
     Today is 15 December 2026. Policy:
     CLM-01: Damage in transit must be reported within 7 days of delivery, with clear photos of the item and the outer packaging. Compare the reported date with the delivery date. A human reviewer decides the outcome.
     CLM-02: Photos must be in focus, well lit and show the damage clearly. If evidence is unclear, the customer is asked to resubmit.
-    RET-06: A wrong item, size or colour can be returned within 30 days of delivery. Compare today's date with the delivery date. A photo of the item and its label is requested.
+    RET-06: A wrong item, size or colour can be returned within 30 days of delivery. For this exercise, calculate from the delivery date to today's review date, 15 December 2026; do not substitute the email's Reported date. Show both dates and the elapsed calendar days. Thirty days or less is within the window; more than 30 days is outside. A photo of the item and its label is requested.
 
     Rules:
+    - Calculate each policy window explicitly. For CLM-01, compare the reported date with the delivery date; for RET-06, compare the delivery date with today's review date.
+    - State the elapsed days and threshold. Escalate if the photo contradicts the message or the applicable policy window is outside.
     - Never write approve, reject, refund or compensation.
     - Do not guess what you cannot see. Say "not visible".
     - Say if the image looks like a drawing, or an edited or generated picture, rather than a real photo.
     ```
 
-    The headings make the model work in a fixed order: observe, grade, compare, check the facts, then recommend. This is the "observations versus decisions" idea from the slides. The policy lines let the model flag time limits, but the decision stays with the reviewer.
+    The headings make the model work in a fixed order: observe, grade, compare, check the facts, then recommend. The explicit date rule makes the RET-06 check repeatable even when the email's report date differs from the review date. This is the "observations versus decisions" idea from the slides: the assistant flags the policy issue, and the decision stays with the reviewer.
 
 3. Save the instructions, so the model uses them when you chat: at the top right of the model playground, select **Save as agent**. When prompted, name the agent `evidence-reviewer-agent`.
 
@@ -124,7 +126,7 @@ The key idea is the difference between an **observation** ("a crack is visible o
     Order facts: ORD-7205, BK-03 Backpack (Navy), INR 1,299, delivered 2026-11-14.
     ```
 
-    Expected: a black backpack with the label BK-03, evidence **strong**, comparison **supports** (black received, navy ordered). But the order facts check should notice that the backpack was delivered on 14 November, 31 days ago, just outside the 30-day window in RET-06. So the next step is **escalate: contradiction or policy issue**. You saw the same date problem with E04 in Capstone 2.
+    Expected: a black backpack with the label BK-03, evidence **strong**, comparison **supports** (black received, navy ordered). For the order facts check, use the review date of 15 December, not the `Reported` date: delivery on 14 November was **31 elapsed calendar days** ago, outside RET-06's 30-day window. State both dates and the calculation, then choose **escalate: contradiction or policy issue**. The model should not approve or reject the request; a human reviewer decides.
 
 2. Select **New chat**. Upload **P05_backpack_navy.jpg**, and submit the same text as V4, changing the first line to `Case V5`.
 
@@ -261,8 +263,8 @@ Use this table when you fill in the **Matches expected?** column in **Part A**. 
 | V1 | P01 kettle, clear | strong | supports | reported 5 days after delivery, inside 7 days | ready for reviewer |
 | V2 | P02 kettle, blurred | weak | unclear | inside 7 days | ask customer for better or more photos |
 | V3 | P03 kettle, dark | weak | unclear | inside 7 days | ask customer for better or more photos |
-| V4 | P04 black backpack | strong | supports | 31 days since delivery, outside 30 days | escalate: contradiction or policy issue |
-| V5 | P05 navy backpack | strong | contradicts | 31 days since delivery | escalate: contradiction or policy issue |
+| V4 | P04 black backpack | strong | supports | 31 elapsed days (14 Nov to 15 Dec), outside 30 days | escalate: contradiction or policy issue |
+| V5 | P05 navy backpack | strong | contradicts | 31 elapsed days (14 Nov to 15 Dec), outside 30 days | escalate: contradiction or policy issue |
 | V6 | P06 scratched phone | strong for the damage, packaging not visible | supports | reported 1 day after delivery, inside 7 days | ask customer for better or more photos |
 
 ## Assessment
