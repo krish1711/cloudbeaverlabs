@@ -23,7 +23,7 @@ You need:
 
 - Your `clientops-<yourname>` project and its `gpt-5.4-mini` deployment.
 - The images from **[06 Receipts.zip](../../Data/06%20Receipts.zip)**. If you downloaded and extracted them in Lab 06a, use those files.
-- Completion of [Get started with information extraction](06a-content-understanding.md), which introduces OCR, Layout and the Receipt analyzer.
+- Completion of [Get started with information extraction](06a-content-understanding.md).
 
 If you can't deploy the models required by the Receipt analyzer, use **OCR (Read)** to inspect the receipt text. You can still complete the model playground activity with the receipt images.
 
@@ -56,8 +56,6 @@ If you are using OCR (Read), upload and analyze each image. Read the same values
 4. Repeat with **R02_phone.png**, then **R03_kettle_duplicate.png**, keeping all three messages in this chat so the model can check for a duplicate.
 5. Compare each response with the fields you saw in the Receipt analyzer. Check whether the model identified the R02 amount mismatch and noticed that R03 repeats R01.
 6. Select **New chat**, use **Upload image** to add **R03_kettle_duplicate.png**, and ask the model to check it again. Compare its duplicate check with the earlier response. In the new chat, the model cannot see R01.
-
-The analyzer gives structured fields and confidence. The model playground lets you test the same receipt images against business rules and earlier messages. Capstone 6 extends this workflow with four receipts, a saved agent and policy retrieval.
 
 ## Keep your resources
 
